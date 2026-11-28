@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E0E">
+<title>BMAX — Փորձիր քեզ վրա</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E0E0E;--paper:#fff;--bg:#F4F2EF;--line:#E2DFDA;--muted:#6B6B6B;--accent:#FF4F1A;--accent-dark:#E03E0C;--ok:#1F9D55;--warn:#E0A100}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:15px/1.5 'Noto Sans Armenian',system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh}
+@media (min-width:900px){body{grid-template-rows:none;grid-template-columns:minmax(0,1fr) 400px}}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Stage */
+.stage{position:relative;overflow:hidden;background:#1B1917;min-height:52dvh}
+#cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage.photo #cv{object-fit:contain}
+video{display:none}
+.bar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(16px,env(safe-area-inset-top)) 16px 0;z-index:2}
+.round{width:44px;height:44px;border-radius:50%;border:0;background:rgba(14,14,14,.6);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;flex:none}
+.round[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.status{display:flex;align-items:center;gap:8px;background:rgba(14,14,14,.6);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;min-width:0}
+.status span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dotl{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none}
+.status.live .dotl{background:var(--accent);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.right{display:flex;gap:8px}
+
+.intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#fff;z-index:1;background:radial-gradient(circle at 50% 40%,#3A342E,#1B1917 70%)}
+.intro h1{margin:0;font-size:24px;line-height:1.25;font-weight:800}
+.intro p{margin:0;max-width:340px;color:#CFCAC4;font-size:14px}
+.intro .err{color:#FFB199;font-weight:600}
+@media (max-width:899px){.intro{padding-top:72px;justify-content:flex-start}.intro>svg{display:none}.intro h1{font-size:20px}.panel{max-height:44dvh}}
+.btn{height:52px;padding:0 22px;border-radius:14px;border:0;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-dark)}
+.btn.light{background:rgba(255,255,255,.14);color:#fff}
+.btn.ghost{background:#fff;border:2px solid var(--ink);color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:wait}
+.spin{width:36px;height:36px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:var(--accent);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Panel */
+.panel{background:var(--paper);border-radius:24px 24px 0 0;margin-top:-20px;position:relative;z-index:3;padding:18px 16px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;max-height:48dvh;overflow:auto}
+@media (min-width:900px){.panel{margin:0;border-radius:0;max-height:none;padding:24px}}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.head h2{margin:0;font-size:18px;line-height:1.3;font-weight:800}
+.head p{margin:0;font-size:13px;color:var(--muted)}
+.price{font-size:18px;font-weight:800;white-space:nowrap}
+.price s{display:block;font-size:12px;font-weight:500;color:var(--muted);text-align:right}
+.lbl{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.lbl span{font-weight:500;color:var(--muted)}
+.prods{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.prod{flex:none;width:64px;height:64px;border-radius:14px;border:2px solid transparent;padding:6px;display:flex}
+.prod svg,.prod img{width:100%;height:100%;object-fit:contain}
+.prod[aria-pressed="true"]{border-color:var(--ink)}
+.sws{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.szs{display:flex;gap:8px;flex-wrap:wrap}
+.sz{min-width:48px;height:44px;padding:0 10px;border-radius:12px;border:1px solid #DADADA;background:#fff;font-weight:700}
+.sz[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sz.need{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.acts{display:grid;grid-template-columns:1fr 56px 56px;gap:8px}
+.acts .btn{padding:0}
+.note{margin:0;font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;font-size:14px;z-index:9;transition:transform .25s,visibility .25s;max-width:calc(100% - 32px);text-align:center;visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.btn.ai{background:linear-gradient(135deg,#6E3BFF,#FF4F1A);color:#fff;width:100%}
+.btn.ai:disabled{opacity:.5;cursor:not-allowed}
+.aihint{margin:-6px 0 0;font-size:12px;color:var(--muted);text-align:center}
+.count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:800;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6);z-index:4;pointer-events:none}
+dialog.aid{border:0;border-radius:20px;padding:0;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);background:#fff;color:var(--ink)}
+dialog.aid::backdrop{background:rgba(14,14,14,.7)}
+.aid .body{display:flex;flex-direction:column;gap:12px;padding:16px}
+.aid .shot{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#1B1917;display:flex;align-items:center;justify-content:center;color:#fff;flex-direction:column;gap:12px;text-align:center;padding:16px}
+.aid .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aid .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-height:700px){.aid .shot{aspect-ratio:auto;height:55dvh}}
+</style>
+</head>
+<body>
+
+<section class="stage" id="stage" aria-label="Տեսախցիկ">
+  <canvas id="cv" role="img" aria-label="Տեսախցիկի պատկերը՝ ընտրված հագուստով"></canvas>
+  <video id="vid" playsinline muted></video>
+
+  <div class="bar">
+    <a class="round" href="index.html" aria-label="Վերադառնալ խանութ">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <div class="status" id="status" role="status" aria-live="polite"><span class="dotl"></span><span id="statusT">Վիրտուալ փորձարկում</span></div>
+    <div class="right">
+      <button class="round" id="flipBtn" type="button" aria-label="Փոխել տեսախցիկը" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M9 13a3 3 0 0 1 5-2.2M15 13a3 3 0 0 1-5 2.2"/><path d="M14 9v2h-2M10 17v-2h2"/></svg>
+      </button>
+      <button class="round" id="realBtn" type="button" aria-label="Իրական լույս և ուրվագիծ" aria-pressed="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+      </button>
+      <button class="round" id="skelBtn" type="button" aria-label="Ցույց տալ մարմնի կետերը" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><path d="M12 7v10M7 12h10"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="intro" id="intro">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FF4F1A" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    <h1>Փորձիր հագուստը քեզ վրա</h1>
+    <p id="introText">Կանգնիր տեսախցիկից 1.5–2 մետր հեռու, որ ուսերդ և գոտկատեղդ երևան։ Տաբատների և զգեստների համար՝ ամբողջ հասակով։</p>
+    <p class="err" id="introErr" hidden></p>
+    <button class="btn primary" id="startBtn" type="button">Միացնել տեսախցիկը</button>
+    <button class="btn light" id="uploadBtn" type="button">Կամ վերբեռնիր լուսանկար</button>
+    <p style="font-size:12px">Պատկերը մշակվում է միայն քո սարքում և ոչ մի տեղ չի ուղարկվում։</p>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+</section>
+
+<section class="panel" aria-label="Ապրանք">
+  <div class="head">
+    <div><p>BMAX</p><h2 id="pName"></h2></div>
+    <div class="price" id="pPrice"></div>
+  </div>
+  <div>
+    <div class="lbl">Ապրանք <span id="pCat"></span></div>
+    <div class="prods" id="prods"></div>
+  </div>
+  <div>
+    <div class="lbl">Գույն <span id="pColor"></span></div>
+    <div class="sws" id="sws"></div>
+  </div>
+  <div>
+    <div class="lbl">Չափս <span id="pSize">Ընտրիր չափսը</span></div>
+    <div class="szs" id="szs"></div>
+  </div>
+  <div class="acts">
+    <button class="btn primary" id="addBtn" type="button">Ավելացնել զամբյուղ</button>
+    <button class="btn ghost" id="shotBtn" type="button" aria-label="Պահպանել լուսանկարը">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+    </button>
+    <button class="btn ghost" id="modeBtn" type="button" aria-label="Վերբեռնել լուսանկար">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg>
+    </button>
+  </div>
+  <button class="btn ai" id="aiBtn" type="button" hidden>✨ AI իրական տեսք</button>
+  <p class="aihint" id="aiHint" hidden></p>
+  <p class="note">Պատկերը մոտավոր է և ցույց է տալիս ոճն ու գույնը։ Չափսը փոխելիս հագուստը մի փոքր լայնանում կամ նեղանում է։</p>
+  <a class="btn ghost" href="index.html" id="toShop" style="height:46px">Վերադառնալ խանութ</a>
+</section>
+
+<dialog class="aid" id="aiDlg" aria-labelledby="aiTitle">
+  <div class="body">
+    <h2 id="aiTitle" style="margin:0;font-size:18px">✨ AI իրական տեսք</h2>
+    <div class="shot" id="aiShot"></div>
+    <div class="row">
+      <button class="btn ghost" type="button" id="aiSave">Պահպանել</button>
+      <button class="btn primary" type="button" id="aiClose">Փակել</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="products.js"></script>
+<script type="module">
+import { PoseLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs";
+
+const WASM  = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm";
+const MODEL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
+
+const $ = s => document.querySelector(s);
+const money = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ֏";
+const cv = $("#cv"), mainCtx = cv.getContext("2d"), video = $("#vid");
+let ctx = mainCtx;   // նկարման ֆունկցիաները նկարում են այստեղ (փոխվում է հագուստի շերտի համար)
+/* Օժանդակ շերտեր՝ իրական լույսի և մարմնի ուրվագծի համար */
+const layer = () => { const c = document.createElement("canvas"); return [c, c.getContext("2d", { willReadFrequently:false })]; };
+const [gcv, gctx] = layer();   // հագուստը
+const [acv, actx] = layer();   // հագուստի ձևի պատճենը
+const [hcv, hctx] = layer();   // լույս ու ստվեր տեսախցիկից
+const [mcv, mctx] = layer();   // մարդու ուրվագիծը (segmentation mask)
+const canFilter = typeof hctx.filter === "string";
+let realism = true, hasMask = false;
+
+/* ================== Ընտրված ապրանք ================== */
+const qs = new URLSearchParams(location.search);
+let prod = PRODUCTS.find(p => p.id === +qs.get("id")) || PRODUCTS[0];
+let color = prod.colors.includes(qs.get("color")) ? qs.get("color") : prod.colors[0];
+let size  = prod.sizes.includes(qs.get("size")) ? qs.get("size") : null;
+
+function tint(hex, k=.86){
+  const n = parseInt(hex.slice(1),16), r=n>>16, g=n>>8&255, b=n&255, m=v=>Math.round(v+(255-v)*k);
+  return `rgb(${m(r)},${m(g)},${m(b)})`;
+}
+function renderPanel(){
+  $("#pName").textContent = prod.name;
+  $("#pPrice").innerHTML = money(prod.price) + (prod.oldPrice ? `<s>${money(prod.oldPrice)}</s>` : "");
+  $("#pCat").textContent = CATS[prod.cat];
+  $("#pColor").textContent = C[color][0];
+  $("#pSize").textContent = size ? `Ընտրված է՝ ${size}` : "Ընտրիր չափսը";
+  $("#prods").innerHTML = PRODUCTS.map(p => `<button class="prod" type="button" data-id="${p.id}" aria-label="${p.name}" aria-pressed="${p.id===prod.id}" style="background:${tint(C[p.colors[0]][1])}">${art(p, p.colors[0])}</button>`).join("");
+  $("#sws").innerHTML = prod.colors.map(c => `<button class="sw" type="button" data-c="${c}" style="background:${C[c][1]}" aria-label="${C[c][0]}" aria-pressed="${c===color}"></button>`).join("");
+  $("#szs").innerHTML = prod.sizes.map(s => `<button class="sz" type="button" data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join("");
+  updateAi();
+  history.replaceState(null, "", `?id=${prod.id}&color=${color}${size ? `&size=${encodeURIComponent(size)}` : ""}`);
+  if (mode === "photo") drawPhoto();
+}
+$("#prods").addEventListener("click", e => {
+  const b = e.target.closest("[data-id]"); if (!b) return;
+  prod = PRODUCTS.find(p => p.id === +b.dataset.id); color = prod.colors[0]; size = null; renderPanel();
+  $(`#prods [data-id="${prod.id}"]`).focus();
+});
+$("#sws").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; color = b.dataset.c; renderPanel(); $(`#sws [data-c="${color}"]`).focus(); });
+$("#szs").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; size = b.dataset.s; renderPanel(); $(`#szs [data-s="${size}"]`).focus(); });
+
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600);
+}
+$("#addBtn").onclick = () => {
+  if (!size){
+    document.querySelectorAll("#szs .sz").forEach(b => { b.classList.remove("need"); void b.offsetWidth; b.classList.add("need"); });
+    toast("Նախ ընտրիր չափսը"); return;
+  }
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem("bmax-cart") || "[]"); } catch {}
+  const f = cart.find(i => i.id===prod.id && i.color===color && i.size===size);
+  if (f) f.qty++; else cart.push({ id:prod.id, color, size, qty:1 });
+  try { localStorage.setItem("bmax-cart", JSON.stringify(cart)); toast(`${prod.name} (${size}) ավելացվեց զամբյուղում`); }
+  catch { toast("Չհաջողվեց պահել զամբյուղը"); }
+};
+
+/* ================== Երկրաչափություն ================== */
+const add=(p,q)=>({x:p.x+q.x,y:p.y+q.y}), sub=(p,q)=>({x:p.x-q.x,y:p.y-q.y}), mul=(p,k)=>({x:p.x*k,y:p.y*k});
+const len=p=>Math.hypot(p.x,p.y), norm=p=>{const l=len(p)||1;return{x:p.x/l,y:p.y/l}};
+const mid=(p,q)=>mul(add(p,q),.5), lerp=(p,q,t)=>add(p,mul(sub(q,p),t));
+const VIS = .5;
+const seen = p => p && p.v > VIS && p.y < cv.height*1.05 && p.y > -cv.height*.05;
+
+function shadeHex(hex, amt){   // amt<0 մգացնում է, amt>0 բացացնում
+  const n = parseInt(hex.slice(1),16); let r=n>>16, g=n>>8&255, b=n&255;
+  const f = v => Math.round(amt<0 ? v*(1+amt) : v+(255-v)*amt);
+  return `rgb(${f(r)},${f(g)},${f(b)})`;
+}
+
+/* Մարմնի կետերը (MediaPipe-ի ինդեքսներ). 11/12 ուսեր, 13/14 արմունկներ, 15/16 դաստակներ, 23/24 ազդրեր, 25/26 ծնկներ, 27/28 կոճեր */
+function bodyFrom(P){
+  if (!seen(P[11]) || !seen(P[12])) return null;
+  const leftIsA = P[11].x < P[12].x;                 // էկրանի ձախ կողմը
+  const side = leftIsA ? {s:[11,12], e:[13,14], w:[15,16], h:[23,24], k:[25,26], a:[27,28]}
+                       : {s:[12,11], e:[14,13], w:[16,15], h:[24,23], k:[26,25], a:[28,27]};
+  const sL = P[side.s[0]], sR = P[side.s[1]];
+  const sw = len(sub(sR,sL)); if (sw < 20) return null;
+  const ax = norm(sub(sR,sL)), down0 = {x:-ax.y, y:ax.x};
+  const shMid = mid(sL,sR);
+  let hL = P[side.h[0]], hR = P[side.h[1]], hipsSeen = seen(hL) && seen(hR), hipMid, hipW, torso, down;
+  if (hipsSeen){
+    hipMid = mid(hL,hR); hipW = len(sub(hR,hL)); torso = len(sub(hipMid,shMid)); down = norm(sub(hipMid,shMid));
+    if (torso < sw*.6){ hipsSeen = false; }
+  }
+  if (!hipsSeen){
+    down = down0; torso = sw*1.45; hipMid = add(shMid, mul(down, torso)); hipW = sw*.72;
+    hL = add(hipMid, mul(ax,-hipW/2)); hR = add(hipMid, mul(ax,hipW/2));
+  }
+  const limb = (s, ei, wi, out) => {
+    const e = seen(P[ei]) ? P[ei] : add(add(s, mul(down, sw*.95)), mul(ax, out*sw*.1));
+    const w = seen(P[wi]) ? P[wi] : add(e, mul(norm(sub(e,s)), sw*.85));
+    return [s, e, w];
+  };
+  const leg = (h, ki, ai) => {
+    const k = seen(P[ki]) ? P[ki] : add(h, mul(down, torso*.95));
+    const a = seen(P[ai]) ? P[ai] : add(k, mul(norm(sub(k,h)), torso*.95));
+    return [h, k, a];
+  };
+  const kneesSeen = seen(P[side.k[0]]) && seen(P[side.k[1]]);
+  return { sL, sR, sw, ax, down, shMid, hL, hR, hipMid, hipW, torso, hipsSeen, kneesSeen,
+           armL: limb(sL, side.e[0], side.w[0], -1), armR: limb(sR, side.e[1], side.w[1], 1),
+           legL: leg(hL, side.k[0], side.a[0]), legR: leg(hR, side.k[1], side.a[1]) };
+}
+
+/* ================== Հագուստի նկարում ================== */
+function fitScale(){
+  if (!size) return 1;
+  const i = prod.sizes.indexOf(size), m = (prod.sizes.length-1)/2;
+  return 1 + (i-m)*.045;
+}
+function stroke(pts, width, col, cap="round"){
+  ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i=1;i<pts.length;i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.lineWidth = width; ctx.strokeStyle = col; ctx.lineCap = cap; ctx.lineJoin = "round"; ctx.stroke();
+}
+function poly(pts, fill){
+  ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i=1;i<pts.length;i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+}
+function sideGradient(p1, p2, hex){
+  const g = ctx.createLinearGradient(p1.x,p1.y,p2.x,p2.y);
+  g.addColorStop(0, shadeHex(hex,-.28)); g.addColorStop(.22, hex); g.addColorStop(.5, shadeHex(hex,.06));
+  g.addColorStop(.78, hex); g.addColorStop(1, shadeHex(hex,-.28));
+  return g;
+}
+
+const TOPS = {
+  sweater:{ len:1.08, sleeve:"long",  collar:"rib",   band:true },
+  tshirt: { len:1.02, sleeve:"short", collar:"thin",  band:false },
+  hoodie: { len:1.12, sleeve:"long",  collar:"hood",  band:true, pocket:true },
+  jacket: { len:1.10, sleeve:"long",  collar:"lapel", band:false, zip:true }
+};
+
+function drawTop(b, hex, cfg){
+  const k = fitScale(), {sL,sR,sw,ax,down,shMid,torso,hipW} = b;
+  const A = (p, s) => add(p, mul(ax, s*sw)), D = (p, s) => add(p, mul(down, s*sw));
+  const dark = shadeHex(hex,-.18), darker = shadeHex(hex,-.3), sleeveCol = shadeHex(hex,-.06);
+
+  // Թևքեր (նախ, որ իրանը ծածկի ուսի միացումը)
+  for (const arm of [b.armL, b.armR]){
+    const [s,e,w] = arm;
+    if (cfg.sleeve === "short"){
+      const end = lerp(s, e, .5);
+      stroke([s, end], sw*.38*k, sleeveCol);
+      stroke([lerp(s,e,.43), end], sw*.38*k, dark, "butt");
+    } else {
+      const end = lerp(e, w, .9);
+      stroke([s, e], sw*.33*k, sleeveCol);
+      stroke([e, end], sw*.27*k, sleeveCol);
+      stroke([lerp(e,w,.78), end], sw*.27*k, dark, "butt");
+    }
+  }
+
+  // Իրան
+  const N = D(shMid, -.1), nw = sw*.17;
+  const NL = add(N, mul(ax,-nw)), NR = add(N, mul(ax,nw));
+  const dip = D(N, cfg.collar === "lapel" ? .55 : .22);
+  const S1 = D(A(sL, -.13*k), -.03), S2 = D(A(sR, .13*k), -.03);
+  const AL = D(A(sL, -.07*k), .5),  AR = D(A(sR, .07*k), .5);
+  const hemC = add(shMid, mul(down, torso*cfg.len));
+  const hw = Math.max(hipW*.78, sw*.52)*k*1.04;
+  const H1 = add(hemC, mul(ax,-hw)), H2 = add(hemC, mul(ax,hw));
+
+  ctx.beginPath();
+  ctx.moveTo(NL.x, NL.y);
+  ctx.quadraticCurveTo(dip.x, dip.y, NR.x, NR.y);
+  const c1 = D(mid(NR,S2), -.04); ctx.quadraticCurveTo(c1.x, c1.y, S2.x, S2.y);
+  const c2 = D(A(S2,.04), .24);   ctx.quadraticCurveTo(c2.x, c2.y, AR.x, AR.y);
+  const c3 = A(lerp(AR,H2,.5), -.03); ctx.quadraticCurveTo(c3.x, c3.y, H2.x, H2.y);
+  const c4 = D(hemC, .03);        ctx.quadraticCurveTo(c4.x, c4.y, H1.x, H1.y);
+  const c5 = A(lerp(AL,H1,.5), .03);  ctx.quadraticCurveTo(c5.x, c5.y, AL.x, AL.y);
+  const c6 = D(A(S1,-.04), .24);  ctx.quadraticCurveTo(c6.x, c6.y, S1.x, S1.y);
+  const c7 = D(mid(NL,S1), -.04); ctx.quadraticCurveTo(c7.x, c7.y, NL.x, NL.y);
+  ctx.closePath();
+  ctx.fillStyle = sideGradient(H1, H2, hex); ctx.fill();
+
+  // Մանրամասներ
+  const neck = (w, col) => { ctx.beginPath(); ctx.moveTo(NL.x,NL.y); ctx.quadraticCurveTo(dip.x,dip.y,NR.x,NR.y); ctx.lineWidth=w; ctx.strokeStyle=col; ctx.lineCap="round"; ctx.stroke(); };
+  if (cfg.band) stroke([D(H1,-.07), D(H2,-.07)], sw*.07, dark, "butt");
+  if (cfg.collar === "rib")  neck(sw*.06, dark);
+  if (cfg.collar === "thin") neck(sw*.035, dark);
+  if (cfg.collar === "hood"){
+    neck(sw*.16, dark); neck(sw*.05, darker);
+    const cordCol = "rgba(255,255,255,.75)";
+    stroke([D(A(N,-.07),.14), D(A(N,-.08),.42)], sw*.018, cordCol);
+    stroke([D(A(N, .07),.14), D(A(N, .08),.42)], sw*.018, cordCol);
+  }
+  if (cfg.pocket){
+    const pc = add(shMid, mul(down, torso*cfg.len*.78)), ph = torso*.12/sw;
+    poly([D(A(pc,-.27),-ph), D(A(pc,.27),-ph), D(A(pc,.36),ph), D(A(pc,-.36),ph)], dark);
+  }
+  if (cfg.collar === "lapel"){
+    poly([NL, dip, D(A(NL,-.12),.42)], darker);
+    poly([NR, dip, D(A(NR, .12),.42)], darker);
+    stroke([dip, hemC], sw*.014, "rgba(0,0,0,.4)", "butt");
+    stroke([D(A(shMid,-.3),torso/sw*.72), D(A(shMid,-.12),torso/sw*.72)], sw*.03, darker, "butt");
+    stroke([D(A(shMid, .12),torso/sw*.72), D(A(shMid, .3),torso/sw*.72)], sw*.03, darker, "butt");
+  }
+}
+
+function drawPants(b, hex){
+  const k = fitScale(), {ax,down,hipMid,hipW,torso,hL,hR} = b;
+  const A = (p, s) => add(p, mul(ax, s*hipW)), D = (p, s) => add(p, mul(down, s*hipW));
+  const col = hex, dark = shadeHex(hex,-.22);
+  for (const [h,kn,an] of [b.legL, b.legR]){
+    const end = lerp(kn, an, .97);
+    stroke([h, kn], hipW*.82*k, col);
+    stroke([kn, end], hipW*.62*k, col);
+    stroke([lerp(kn,end,.9), end], hipW*.62*k, dark, "butt");
+  }
+  const Wc = add(hipMid, mul(down, -torso*.14)), hw = hipW*.82*k;
+  const WL = add(Wc, mul(ax,-hw)), WR = add(Wc, mul(ax,hw));
+  const crotch = D(hipMid, .75);
+  poly([WL, WR, D(A(hR, .41*k), .25), D(lerp(hR, b.legR[1], .3), .0), crotch, D(lerp(hL, b.legL[1], .3), .0), D(A(hL,-.41*k), .25)], col);
+  stroke([D(WL,.07), D(WR,.07)], hipW*.14, dark, "butt");
+  stroke([D(Wc,.14), crotch], hipW*.02, "rgba(0,0,0,.35)", "butt");
+}
+
+function drawDress(b, hex){
+  const k = fitScale(), {sL,sR,sw,ax,down,shMid,hipMid,hipW,torso} = b;
+  const A = (p, s) => add(p, mul(ax, s*sw)), D = (p, s) => add(p, mul(down, s*sw));
+  const dark = shadeHex(hex,-.22);
+  const chest = add(shMid, mul(down, torso*.2)), waist = add(shMid, mul(down, torso*.6));
+  const BL = A(chest,-.44*k), BR = A(chest,.44*k), WL = A(waist,-.34*k), WR = A(waist,.34*k);
+  const hipHalf = Math.max(hipW*.8, sw*.46)*k;
+  const HL = add(hipMid, mul(ax,-hipHalf)), HR = add(hipMid, mul(ax,hipHalf));
+  const kneeMid = mid(b.legL[1], b.legR[1]);
+  const kneeDrop = b.kneesSeen ? (kneeMid.x-hipMid.x)*down.x + (kneeMid.y-hipMid.y)*down.y : 0;   // ծնկների խորությունը՝ մարմնի առանցքով
+  const hemC = add(hipMid, mul(down, Math.max(torso*.95, kneeDrop*1.15)));
+  const hemHalf = hipHalf*1.55;
+  const EL = add(hemC, mul(ax,-hemHalf)), ER = add(hemC, mul(ax,hemHalf));
+  // ուսակապեր
+  stroke([D(lerp(shMid,sL,.55),-.02), A(BL,.1)], sw*.055, hex);
+  stroke([D(lerp(shMid,sR,.55),-.02), A(BR,-.1)], sw*.055, hex);
+  ctx.beginPath();
+  ctx.moveTo(BL.x,BL.y);
+  const t = D(chest,-.06); ctx.quadraticCurveTo(t.x,t.y,BR.x,BR.y);
+  const r1 = A(lerp(BR,WR,.5),.05); ctx.quadraticCurveTo(r1.x,r1.y,WR.x,WR.y);
+  const r2 = A(lerp(WR,HR,.5),.02); ctx.quadraticCurveTo(r2.x,r2.y,HR.x,HR.y);
+  ctx.lineTo(ER.x,ER.y);
+  const h = D(hemC,.1); ctx.quadraticCurveTo(h.x,h.y,EL.x,EL.y);
+  ctx.lineTo(HL.x,HL.y);
+  const l2 = A(lerp(WL,HL,.5),-.02); ctx.quadraticCurveTo(l2.x,l2.y,WL.x,WL.y);
+  const l1 = A(lerp(BL,WL,.5),-.05); ctx.quadraticCurveTo(l1.x,l1.y,BL.x,BL.y);
+  ctx.closePath();
+  ctx.fillStyle = sideGradient(EL, ER, hex); ctx.fill();
+  stroke([WL, WR], sw*.045, dark, "butt");
+}
+
+function drawSkeleton(P){
+  const L = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
+  ctx.lineWidth = Math.max(2, cv.width/320); ctx.strokeStyle = "rgba(255,79,26,.9)"; ctx.fillStyle = "#FF4F1A";
+  for (const [i,j] of L) if (seen(P[i]) && seen(P[j])) { ctx.beginPath(); ctx.moveTo(P[i].x,P[i].y); ctx.lineTo(P[j].x,P[j].y); ctx.stroke(); }
+  for (const i of [11,12,13,14,15,16,23,24,25,26,27,28]) if (seen(P[i])) { ctx.beginPath(); ctx.arc(P[i].x,P[i].y,Math.max(4,cv.width/180),0,7); ctx.fill(); }
+}
+
+/* Վերադարձնում է կարգավիճակի տեքստը */
+function drawGarment(P, src, mirror){
+  if (!P) return ["Կանգնիր տեսախցիկի դիմաց", false];
+  const b = bodyFrom(P);
+  if (!b) return ["Չեմ տեսնում ուսերդ — հեռացիր մի փոքր", false];
+  const W = cv.width, H = cv.height;
+  for (const c of [gcv, acv]) if (c.width !== W || c.height !== H){ c.width = W; c.height = H; }
+  gctx.globalCompositeOperation = "source-over"; gctx.globalAlpha = 1; gctx.clearRect(0, 0, W, H);
+  ctx = gctx;
+  let res;
+  try { res = paintGarment(b); } finally { ctx = mainCtx; }
+  if (res[1]) composite(src, mirror);
+  if (skeleton) drawSkeleton(P);
+  return res;
+}
+
+/* Հագուստի շերտը միացնում է կադրին՝ իրական լույսով և մարմնի ուրվագծով */
+function drawSrc(c, src, mirror, w, h){
+  c.save();
+  if (mirror){ c.translate(w, 0); c.scale(-1, 1); }
+  c.drawImage(src, 0, 0, w, h);
+  c.restore();
+}
+function composite(src, mirror){
+  const W = cv.width, H = cv.height;
+  if (realism){
+    actx.globalCompositeOperation = "copy"; actx.drawImage(gcv, 0, 0);   // հագուստի ձևը
+    if (canFilter){
+      // High-pass. պահում ենք միայն ծալքերն ու ստվերները, ոչ թե հին շորի գույնը
+      const w = Math.round(W/2), h = Math.round(H/2);
+      if (hcv.width !== w || hcv.height !== h){ hcv.width = w; hcv.height = h; }
+      // band-pass. փոքր blur-ը հանում է հին շորի սուր գծերը, մեծը՝ ընդհանուր գույնը
+      const fine = Math.max(1.5, w/320), wide = Math.max(4, Math.round(w/40));
+      hctx.globalAlpha = 1; hctx.filter = `grayscale(1) contrast(1.6) blur(${fine}px)`; drawSrc(hctx, src, mirror, w, h);
+      hctx.globalAlpha = .5; hctx.filter = `grayscale(1) contrast(1.6) invert(1) blur(${wide}px)`; drawSrc(hctx, src, mirror, w, h);
+      hctx.filter = "none"; hctx.globalAlpha = 1;
+      gctx.globalCompositeOperation = "soft-light"; gctx.globalAlpha = 1;
+      gctx.drawImage(hcv, 0, 0, W, H);
+      gctx.globalAlpha = 1;
+    }
+    gctx.globalCompositeOperation = "destination-in"; gctx.drawImage(acv, 0, 0);
+    if (hasMask){ gctx.globalCompositeOperation = "destination-in"; drawSrc(gctx, mcv, mirror, W, H); }
+    gctx.globalCompositeOperation = "source-over";
+  }
+  mainCtx.drawImage(gcv, 0, 0);
+}
+
+/* MediaPipe-ի ուրվագիծը → մեր mcv շերտ (եզրերը մի փոքր ուժեղացված) */
+function takeMask(result){
+  const m = result.segmentationMasks?.[0];
+  if (!m){ hasMask = false; return; }
+  try {
+    const w = m.width, h = m.height, f = m.getAsFloat32Array();
+    if (mcv.width !== w || mcv.height !== h){ mcv.width = w; mcv.height = h; takeMask.img = null; }
+    const img = takeMask.img ||= mctx.createImageData(w, h), d = img.data;
+    for (let i = 0, j = 3; i < f.length; i++, j += 4) d[j] = Math.min(255, Math.max(0, (f[i] - .15) * 420));
+    mctx.putImageData(img, 0, 0); hasMask = true;
+  } finally { result.segmentationMasks.forEach(x => x.close()); }
+}
+
+function paintGarment(b){
+  const hex = C[color][1];
+  if (prod.cat === "pants"){
+    if (!b.hipsSeen) return ["Հեռացիր, որ ոտքերդ երևան", false];
+    drawPants(b, hex);
+    return b.kneesSeen ? ["Կենդանի փորձարկում", true] : ["Հեռացիր՝ ամբողջ հասակով", true];
+  }
+  if (prod.cat === "dress"){ drawDress(b, hex); return [b.hipsSeen ? "Կենդանի փորձարկում" : "Հեռացիր մի փոքր", true]; }
+  drawTop(b, hex, TOPS[prod.cat]);
+  return [b.hipsSeen ? "Կենդանի փորձարկում" : "Հեռացիր, որ գոտկատեղդ երևա", true];
+}
+
+/* ================== Կարգավիճակ ================== */
+let lastStatus = "";
+function setStatus(text, live){
+  if (text === lastStatus) return; lastStatus = text;
+  $("#statusT").textContent = text; $("#status").classList.toggle("live", !!live);
+}
+
+/* ================== MediaPipe ================== */
+let landmarker = null, landmarkerMode = null;
+async function getLandmarker(runningMode){
+  if (!landmarker){
+    setStatus("Բեռնվում է AI մոդելը…");
+    const files = await FilesetResolver.forVisionTasks(WASM);
+    const opts = d => ({ baseOptions:{ modelAssetPath: MODEL, delegate: d }, runningMode, numPoses: 1, outputSegmentationMasks: true,
+                         minPoseDetectionConfidence: .5, minPosePresenceConfidence: .5, minTrackingConfidence: .5 });
+    try { landmarker = await PoseLandmarker.createFromOptions(files, opts("GPU")); }
+    catch { landmarker = await PoseLandmarker.createFromOptions(files, opts("CPU")); }
+    landmarkerMode = runningMode;
+  } else if (landmarkerMode !== runningMode){
+    await landmarker.setOptions({ runningMode }); landmarkerMode = runningMode;
+  }
+  return landmarker;
+}
+const toPts = (lms, mirror) => lms.map(l => ({ x:(mirror ? 1-l.x : l.x)*cv.width, y:l.y*cv.height, v:l.visibility ?? 1 }));
+
+/* ================== Տեսախցիկ ================== */
+let mode = "idle", stream = null, facing = "user", skeleton = false, smooth = null, lastVideoTime = -1, raf = 0, missed = 0;
+
+function showIntro(err){
+  $("#intro").hidden = false;
+  $("#introErr").hidden = !err; $("#introErr").textContent = err || "";
+  $("#startBtn").disabled = false; $("#startBtn").textContent = "Միացնել տեսախցիկը";
+}
+function stopCamera(){
+  cancelAnimationFrame(raf);
+  stream?.getTracks().forEach(t => t.stop()); stream = null;
+}
+async function startCamera(){
+  if (!navigator.mediaDevices?.getUserMedia){
+    showIntro(window.isSecureContext ? "Այս բրաուզերը տեսախցիկ չի աջակցում։ Փորձիր Chrome կամ Safari, կամ վերբեռնիր լուսանկար։"
+                                     : "Տեսախցիկը աշխատում է միայն https:// հասցեով։ Բացիր կայքը https-ով կամ վերբեռնիր լուսանկար։");
+    return;
+  }
+  $("#startBtn").disabled = true; $("#startBtn").textContent = "Միացնում եմ…";
+  stopCamera();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode: facing, width:{ideal:1280}, height:{ideal:720} } });
+  } catch (e) {
+    showIntro(e.name === "NotAllowedError" ? "Տեսախցիկի թույլտվությունը մերժված է։ Թույլատրիր այն բրաուզերի հասցեի տողի կողքի նշանից և նորից փորձիր։"
+            : e.name === "NotFoundError" ? "Տեսախցիկ չի գտնվել։ Կարող ես վերբեռնել լուսանկար։"
+            : "Չհաջողվեց միացնել տեսախցիկը։ Փակիր այն օգտագործող այլ ծրագրերը և նորից փորձիր։");
+    return;
+  }
+  video.srcObject = stream; await video.play();
+  cv.width = video.videoWidth; cv.height = video.videoHeight;
+  mode = "camera"; smooth = null; lastVideoTime = -1;
+  $("#stage").classList.remove("photo"); $("#intro").hidden = true;
+  $("#modeBtn").setAttribute("aria-label", "Վերբեռնել լուսանկար");
+  navigator.mediaDevices.enumerateDevices().then(d => { $("#flipBtn").hidden = d.filter(x => x.kind === "videoinput").length < 2; }).catch(() => {});
+  try { await getLandmarker("VIDEO"); }
+  catch { setStatus("AI մոդելը չբեռնվեց — ստուգիր ինտերնետը"); }
+  loop();
+}
+
+function loop(){
+  raf = requestAnimationFrame(loop);
+  if (mode !== "camera" || video.readyState < 2) return;
+  const mirror = facing === "user";
+  ctx.save();
+  if (mirror){ ctx.translate(cv.width, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(video, 0, 0, cv.width, cv.height);
+  ctx.restore();
+  if (!landmarker || landmarkerMode !== "VIDEO") return;
+  if (video.currentTime !== lastVideoTime){
+    lastVideoTime = video.currentTime;
+    const res = landmarker.detectForVideo(video, performance.now());
+    const lms = res.landmarks?.[0];
+    takeMask(res);
+    if (lms){
+      const P = toPts(lms, mirror); missed = 0;
+      if (!smooth) smooth = P;
+      else smooth = smooth.map((s, i) => ({ x: s.x + (P[i].x - s.x)*.55, y: s.y + (P[i].y - s.y)*.55, v: s.v + (P[i].v - s.v)*.5 }));
+    } else if (++missed > 8) smooth = null;
+  }
+  const [t, live] = drawGarment(smooth, video, mirror);
+  setStatus(t, live);
+}
+
+/* ================== Լուսանկար ================== */
+let photo = null, photoPts = null;
+async function usePhoto(file){
+  const img = new Image();
+  img.src = URL.createObjectURL(file);
+  try { await img.decode(); } catch { toast("Չհաջողվեց բացել նկարը"); return; }
+  stopCamera(); mode = "photo";
+  const s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+  cv.width = Math.round(img.naturalWidth*s); cv.height = Math.round(img.naturalHeight*s);
+  photo = img; photoPts = null;
+  $("#stage").classList.add("photo"); $("#intro").hidden = true; $("#flipBtn").hidden = true;
+  $("#modeBtn").setAttribute("aria-label", "Միացնել տեսախցիկը");
+  ctx.drawImage(img, 0, 0, cv.width, cv.height);
+  try {
+    const lm = await getLandmarker("IMAGE");
+    const r = lm.detect(img), lms = r.landmarks?.[0];
+    takeMask(r);
+    photoPts = lms ? toPts(lms, false) : null;
+  } catch { setStatus("AI մոդելը չբեռնվեց — ստուգիր ինտերնետը"); return; }
+  drawPhoto();
+}
+function drawPhoto(){
+  if (!photo) return;
+  mainCtx.drawImage(photo, 0, 0, cv.width, cv.height);
+  const [t, ok] = drawGarment(photoPts, photo, false);
+  setStatus(ok ? "Լուսանկար" : (photoPts ? t : "Նկարում մարդ չգտնվեց — փորձիր այլ նկար"), ok);
+}
+
+/* ================== Կոճակներ ================== */
+$("#startBtn").onclick = startCamera;
+$("#uploadBtn").onclick = () => $("#file").click();
+$("#file").onchange = e => { const f = e.target.files[0]; if (f) usePhoto(f); e.target.value = ""; };
+$("#modeBtn").onclick = () => mode === "photo" ? startCamera() : $("#file").click();
+$("#flipBtn").onclick = () => { facing = facing === "user" ? "environment" : "user"; startCamera(); };
+$("#realBtn").onclick = () => {
+  realism = !realism; $("#realBtn").setAttribute("aria-pressed", String(realism));
+  toast(realism ? "Իրական լույսը միացված է" : "Իրական լույսն անջատված է");
+  if (mode === "photo") drawPhoto();
+};
+$("#skelBtn").onclick = () => {
+  skeleton = !skeleton; $("#skelBtn").setAttribute("aria-pressed", String(skeleton));
+  if (mode === "photo") drawPhoto();
+};
+$("#shotBtn").onclick = () => {
+  if (mode === "idle"){ toast("Նախ միացրու տեսախցիկը կամ վերբեռնիր նկար"); return; }
+  cv.toBlob(async blob => {
+    if (!blob) return;
+    const file = new File([blob], `bmax-${prod.id}-${color}.png`, { type:"image/png" });
+    if (navigator.canShare?.({ files:[file] })){
+      try { await navigator.share({ files:[file], title: `BMAX — ${prod.name}` }); return; } catch (e) { if (e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast("Լուսանկարը պահպանվեց");
+  }, "image/png");
+};
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && mode === "camera"){ stopCamera(); mode = "idle"; showIntro(); setStatus("Վիրտուալ փորձարկում"); }
+});
+
+/* ================== ✨ AI իրական տեսք (Leffa սերվեր քո GPU-ի վրա) ================== */
+const AI_SERVER = "http://127.0.0.1:8765";
+let aiGarments = null, aiBusy = false, aiUrl = null;
+const garmentKey = () => `${prod.id}-${color}`;
+async function checkAi(){
+  try {
+    const r = await fetch(`${AI_SERVER}/health`, { cache:"no-store" });
+    aiGarments = (await r.json()).garments || [];
+  } catch { aiGarments = null; }
+  updateAi();
+}
+function updateAi(){
+  const btn = $("#aiBtn"), hint = $("#aiHint");
+  if (aiGarments === null){ btn.hidden = true; hint.hidden = true; return; }   // սերվերը միացված չէ
+  const ok = aiGarments.includes(garmentKey());
+  btn.hidden = false; btn.disabled = !ok || aiBusy;
+  hint.hidden = false;
+  hint.textContent = ok ? "AI-ն քո նկարին կհագցնի իրական շորը (~20–40 վրկ)" : "Այս ապրանքի համար AI-ն դեռ հասանելի չէ";
+}
+
+/* Կադրը կտրում ենք 3:4 ուղղահայաց՝ մարդու շուրջ, որովհետև մոդելը աշխատում է 768×1024 չափով */
+function portraitFrame(src, w, h, mirror, pts){
+  const outH = Math.min(h, 1024), cropW = Math.min(w, h*3/4), cropH = cropW*4/3;
+  let cx = w/2;
+  if (pts && seen(pts[11]) && seen(pts[12])) cx = (pts[11].x + pts[12].x)/2 * (w/cv.width);
+  const x0 = Math.max(0, Math.min(w - cropW, cx - cropW/2)), y0 = Math.max(0, (h - cropH)/2);
+  const c = document.createElement("canvas"); c.width = Math.round(outH*3/4); c.height = outH;
+  const g = c.getContext("2d");
+  if (mirror){ g.translate(c.width, 0); g.scale(-1, 1); }
+  // mirror դեպքում pts-ը արդեն հայելային է, դրա համար x0-ն հաշվում ենք հայելային կադրում
+  const sx = mirror ? w - x0 - cropW : x0;
+  g.drawImage(src, sx, y0, cropW, cropH, 0, 0, c.width, c.height);
+  return c;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function countdown(){
+  const el = document.createElement("div"); el.className = "count"; $("#stage").append(el);
+  for (const n of [3,2,1]){ el.textContent = n; await sleep(800); }
+  el.remove();
+}
+function aiShow(html){ $("#aiShot").innerHTML = html; if (!$("#aiDlg").open) $("#aiDlg").showModal(); }
+
+$("#aiBtn").onclick = async () => {
+  if (aiBusy) return;
+  if (mode === "idle"){ toast("Նախ միացրու տեսախցիկը կամ վերբեռնիր նկար"); return; }
+  aiBusy = true; updateAi();
+  try {
+    let frame;
+    if (mode === "camera"){
+      toast("Կանգնիր ուղիղ, ձեռքերը կողքերին");
+      await countdown();
+      frame = portraitFrame(video, video.videoWidth, video.videoHeight, facing === "user", smooth);
+    } else {
+      frame = portraitFrame(photo, cv.width, cv.height, false, photoPts);
+    }
+    const blob = await new Promise(r => frame.toBlob(r, "image/jpeg", .92));
+    const t0 = Date.now();
+    aiShow(`<div class="spin"></div><b>AI-ն հագցնում է շորը…</b><span id="aiSec">0 վրկ</span>`);
+    const tick = setInterval(() => { const e = $("#aiSec"); if (e) e.textContent = `${Math.round((Date.now()-t0)/1000)} վրկ`; }, 1000);
+    let res;
+    try { res = await fetch(`${AI_SERVER}/tryon?garment=${encodeURIComponent(garmentKey())}`, { method:"POST", body: blob, headers:{ "Content-Type":"image/jpeg" } }); }
+    finally { clearInterval(tick); }
+    if (!res.ok){
+      let msg = "Չհաջողվեց"; try { msg = (await res.json()).error || msg; } catch {}
+      aiShow(`<b>${msg}</b><span>Փորձիր նորից</span>`); return;
+    }
+    if (aiUrl) URL.revokeObjectURL(aiUrl);
+    aiUrl = URL.createObjectURL(await res.blob());
+    aiShow(`<img src="${aiUrl}" alt="${prod.name} քեզ վրա՝ AI-ով">`);
+  } catch {
+    aiShow(`<b>AI սերվերը չի պատասխանում</b><span>Ստուգիր, որ bmax_server.py-ն աշխատում է</span>`);
+    checkAi();
+  } finally { aiBusy = false; updateAi(); }
+};
+$("#aiClose").onclick = () => $("#aiDlg").close();
+$("#aiSave").onclick = async () => {
+  if (!aiUrl){ return; }
+  const blob = await (await fetch(aiUrl)).blob();
+  const file = new File([blob], `bmax-ai-${garmentKey()}.jpg`, { type:"image/jpeg" });
+  if (navigator.canShare?.({ files:[file] })){
+    try { await navigator.share({ files:[file], title:`BMAX — ${prod.name}` }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = aiUrl; a.download = file.name; a.click();
+  toast("Նկարը պահպանվեց");
+};
+
+renderPanel();
+checkAi();
+</script>
+</body>
+</html>
