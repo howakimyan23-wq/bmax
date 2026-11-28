@@ -6,6 +6,13 @@
 <meta name="theme-color" content="#0E0E0E">
 <meta name="description" content="BMAX — հագուստի առցանց խանութ։ Ընտրիր գույն ու չափս, պատվիրիր առաքումով։">
 <title>BMAX — հագուստի առցանց խանութ</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BMAX">
+<meta property="og:image" content="https://howakimyan23-wq.github.io/bmax/og.png">
+<meta property="og:title" content="BMAX — հագուստի առցանց խանութ">
+<meta property="og:description" content="Ընտրիր գույն ու չափս, փորձիր քեզ վրա տեսախցիկով և պատվիրիր WhatsApp-ով։">
+<meta property="og:url" content="https://howakimyan23-wq.github.io/bmax/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -307,7 +314,7 @@ footer p{margin:0 0 4px}
       <input name="name" required autocomplete="name" placeholder=" ">
     </label>
     <label class="field">Հեռախոս
-      <input name="phone" type="tel" required autocomplete="tel" placeholder="+374 __ ______" pattern="^\+?[0-9\s\-()]{8,}$">
+      <input name="phone" type="tel" required autocomplete="tel" placeholder="+374 __ ______" pattern="^\+?[0-9\s\-\(\)]{8,}$">
     </label>
     <div class="field">Ստանալու եղանակ
       <div class="radio-row">
@@ -335,8 +342,9 @@ footer p{margin:0 0 4px}
     <h2 style="margin:0">Շնորհակալություն</h2>
     <p id="doneText" style="margin:0;color:var(--muted)"></p>
     <div class="summary" id="doneSummary" style="text-align:left;width:100%"></div>
+    <a class="btn primary" id="waLink" href="#" target="_blank" rel="noopener" hidden>Բացել WhatsApp-ը</a>
     <button class="btn ghost" type="button" id="copyOrder">Պատճենել պատվերը</button>
-    <button class="btn primary" type="button" data-close>Վերադառնալ խանութ</button>
+    <button class="btn ghost" type="button" data-close>Վերադառնալ խանութ</button>
   </div>
 </dialog>
 
@@ -526,7 +534,7 @@ function updateCheckout(){
 }
 function openCheckout(){
   if (!cart.length) return;
-  $("#coForm").hidden = false; $("#coDone").hidden = true;
+  $("#coForm").hidden = false; $("#coDone").hidden = true; $("#waLink").hidden = true;
   updateCheckout();
   $("#checkout").showModal();
 }
@@ -542,8 +550,12 @@ $("#coForm").addEventListener("submit", e => {
   const text = orderText(formData());
   $("#doneSummary").textContent = text;
   if (CONFIG.whatsapp){
-    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    $("#doneText").textContent = "Պատվերը բացվեց WhatsApp-ում։ Ուղարկիր հաղորդագրությունը, և մենք կզանգահարենք հաստատելու։";
+    const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+    $("#waLink").href = url; $("#waLink").hidden = false;
+    // Instagram/Facebook-ի ներսի բրաուզերները հաճախ արգելում են նոր պատուհանը, այդ դեպքում բացում ենք նույն էջում
+    const w = window.open(url, "_blank");
+    if (w) w.opener = null; else location.href = url;
+    $("#doneText").textContent = "Պատվերը բացվեց WhatsApp-ում։ Ուղարկիր հաղորդագրությունը, և մենք կզանգահարենք հաստատելու։ Եթե WhatsApp-ը չբացվեց, սեղմիր ներքևի կոճակը։";
   } else {
     $("#doneText").textContent = "Պատվերի առցանց ուղարկումը դեռ միացված չէ։ Պատճենիր պատվերը և ուղարկիր մեզ։";
   }

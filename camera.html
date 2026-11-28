@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E0E0E">
 <title>BMAX — Փորձիր քեզ վրա</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BMAX">
+<meta property="og:image" content="https://howakimyan23-wq.github.io/bmax/og.png">
+<meta name="description" content="Փորձիր BMAX-ի հագուստը քեզ վրա՝ տեսախցիկով կամ լուսանկարով։">
+<meta property="og:title" content="BMAX — Փորձիր քեզ վրա">
+<meta property="og:description" content="Փորձիր հագուստը քեզ վրա՝ տեսախցիկով կամ լուսանկարով։">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -537,7 +544,7 @@ async function getLandmarker(runningMode){
 const toPts = (lms, mirror) => lms.map(l => ({ x:(mirror ? 1-l.x : l.x)*cv.width, y:l.y*cv.height, v:l.visibility ?? 1 }));
 
 /* ================== Տեսախցիկ ================== */
-let mode = "idle", stream = null, facing = "user", skeleton = false, smooth = null, lastVideoTime = -1, raf = 0, missed = 0;
+let modelFailed = false, mode = "idle", stream = null, facing = "user", skeleton = false, smooth = null, lastVideoTime = -1, raf = 0, missed = 0;
 
 function showIntro(err){
   $("#intro").hidden = false;
@@ -570,9 +577,9 @@ async function startCamera(){
   $("#stage").classList.remove("photo"); $("#intro").hidden = true;
   $("#modeBtn").setAttribute("aria-label", "Վերբեռնել լուսանկար");
   navigator.mediaDevices.enumerateDevices().then(d => { $("#flipBtn").hidden = d.filter(x => x.kind === "videoinput").length < 2; }).catch(() => {});
-  try { await getLandmarker("VIDEO"); }
-  catch { setStatus("AI մոդելը չբեռնվեց — ստուգիր ինտերնետը"); }
-  loop();
+  loop();   // տեսախցիկը երևում է անմիջապես, մոդելը բեռնվում է զուգահեռ
+  try { await getLandmarker("VIDEO"); modelFailed = false; }
+  catch { modelFailed = true; setStatus("AI մոդելը չբեռնվեց — ստուգիր ինտերնետը"); }
 }
 
 function loop(){
@@ -583,7 +590,7 @@ function loop(){
   if (mirror){ ctx.translate(cv.width, 0); ctx.scale(-1, 1); }
   ctx.drawImage(video, 0, 0, cv.width, cv.height);
   ctx.restore();
-  if (!landmarker || landmarkerMode !== "VIDEO") return;
+  if (!landmarker || landmarkerMode !== "VIDEO"){ if (!modelFailed) setStatus("Բեռնվում է AI մոդելը…"); return; }
   if (video.currentTime !== lastVideoTime){
     lastVideoTime = video.currentTime;
     const res = landmarker.detectForVideo(video, performance.now());
@@ -664,7 +671,11 @@ document.addEventListener("visibilitychange", () => {
 const AI_SERVER = "http://127.0.0.1:8765";
 let aiGarments = null, aiBusy = false, aiUrl = null;
 const garmentKey = () => `${prod.id}-${color}`;
+/* AI սերվերը աշխատում է միայն քո համակարգչում, դրա համար օնլայն կայքում չենք դիմում նրան
+   (այլապես բրաուզերը այցելուից «տեղային ցանցի» թույլտվություն կհարցնի) */
+const isLocal = ["localhost", "127.0.0.1", ""].includes(location.hostname);
 async function checkAi(){
+  if (!isLocal){ aiGarments = null; updateAi(); return; }
   try {
     const r = await fetch(`${AI_SERVER}/health`, { cache:"no-store" });
     aiGarments = (await r.json()).garments || [];
