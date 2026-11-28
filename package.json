@@ -1,0 +1,21 @@
+{
+  "name": "bmax",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "vendor": "esbuild vendor-src/decart.js --bundle --format=esm --platform=browser --minify --target=es2020 --outfile=vendor/decart-sdk.js",
+    "garment": "npm --prefix scripts install --silent && node scripts/prepare-garment.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@decartai/sdk": "0.2.14",
+    "@upstash/ratelimit": "2.0.5",
+    "@upstash/redis": "1.35.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

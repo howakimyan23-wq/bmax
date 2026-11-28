@@ -17,10 +17,21 @@ const PRODUCTS = [
   { id:10,name:"Ամառային զգեստ",          cat:"dress",   price:12900, oldPrice:15900, colors:["white","orange","blue"],         sizes:["XS","S","M","L"], isNew:false, desc:"Թեթև բամբակ, բարակ ուսակապերով։ Շոգ օրերի համար։" },
   { id:11,name:"Զիփով հուդի",             cat:"hoodie",  price:17900,                 colors:["green","black","red"],           sizes:["S","M","L","XL"], isNew:true,  desc:"Կայծակաճարմանդով և գլխարկով, կողային գրպաններով։" },
   { id:12,name:"Ձմեռային բաճկոն",         cat:"jacket",  price:44900,                 colors:["blue","black","grey"],           sizes:["S","M","L","XL","XXL"], isNew:true,  desc:"Տաքացված լցոնով, ջրակայուն վերին շերտով։ Մինչև −15°։" },
-  /* Իրական լուսանկարներով ապրանքներ. photos-ում՝ գույն → նկար (garments/ թղթապանակից)։ Գները փոխիր իրականով */
-  { id:13,name:"Կիսազիփ գործված սվիտեր",  cat:"sweater", price:24900,                 colors:["cream"],    sizes:["S","M","L","XL"], isNew:true, photos:{ cream:"garments/13-cream.png" },    desc:"Խոշոր ռեբրիկ գործվածք, կանգուն օձիք կիսազիփով։ Ազատ ձև։" },
-  { id:14,name:"Բարձր օձիքով սվիտեր",     cat:"sweater", price:22900,                 colors:["burgundy"], sizes:["S","M","L","XL"], isNew:true, photos:{ burgundy:"garments/14-burgundy.png" }, desc:"Նուրբ ռեբրիկ գործվածք, բարձր ծալովի օձիք։ Նեղ ձև։" },
-  { id:15,name:"Ռեբրիկ գոլֆ",              cat:"sweater", price:21900,                 colors:["orange"],   sizes:["S","M","L","XL"], isNew:true, photos:{ orange:"garments/15-orange.png" },    desc:"Խոշոր ռեբրիկ, բարձր օձիք, մարմնին նստող ձև։" },
+  /* Իրական լուսանկարներով ապրանքներ.
+     tryon՝ կենդանի վիրտուալ փորձարկման տվյալներ (Decart).
+       kind   — "top" | "bottoms" | "dress" | "outerwear"
+       desc   — կարճ նկարագրություն անգլերենով (միայն այն, ինչ երևում է նկարում)
+       images — գույն → 1024×1024 նկար սպիտակ ֆոնի վրա (npm run garment -- <նկար> <անուն>)
+      photos-ում՝ գույն → նկար (garments/ թղթապանակից)։ Գները փոխիր իրականով */
+  { id:13,name:"Կիսազիփ գործված սվիտեր",  cat:"sweater", price:24900,                 colors:["cream"],    sizes:["S","M","L","XL"], isNew:true, photos:{ cream:"garments/13-cream.png" },
+    tryon:{ kind:"top", desc:"a cream chunky ribbed knit half-zip sweater with a stand-up collar, zipper closed, relaxed fit, long sleeves", images:{ cream:"garments/tryon/13-cream.jpg" } },
+       desc:"Խոշոր ռեբրիկ գործվածք, կանգուն օձիք կիսազիփով։ Ազատ ձև։" },
+  { id:14,name:"Բարձր օձիքով սվիտեր",     cat:"sweater", price:22900,                 colors:["burgundy"], sizes:["S","M","L","XL"], isNew:true, photos:{ burgundy:"garments/14-burgundy.png" },
+    tryon:{ kind:"top", desc:"a burgundy fine ribbed knit turtleneck sweater with a folded high collar, slim fit, long sleeves", images:{ burgundy:"garments/tryon/14-burgundy.jpg" } },
+    desc:"Նուրբ ռեբրիկ գործվածք, բարձր ծալովի օձիք։ Նեղ ձև։" },
+  { id:15,name:"Ռեբրիկ գոլֆ",              cat:"sweater", price:21900,                 colors:["orange"],   sizes:["S","M","L","XL"], isNew:true, photos:{ orange:"garments/15-orange.png" },
+    tryon:{ kind:"top", desc:"an orange ribbed knit turtleneck sweater, slim fit, long sleeves", images:{ orange:"garments/tryon/15-orange.jpg" } },
+       desc:"Խոշոր ռեբրիկ, բարձր օձիք, մարմնին նստող ձև։" },
 ];
 
 const shade = "rgba(0,0,0,.18)";
@@ -35,3 +46,12 @@ const SHAPES = {
 /* Ապրանքի պատկերը. իրական լուսանկար, եթե կա, այլապես՝ նկարված ձև */
 const art = (p, c) => p.photos?.[c] ? `<img src="${p.photos[c]}" alt="" loading="lazy">` : garment(p.cat, C[c][1]);
 const garment = (cat, hex) => `<svg viewBox="0 0 240 220" role="img" aria-hidden="true">${SHAPES[cat](hex)}</svg>`;
+
+/* Decart-ի prompt-ը ըստ հագուստի տեսակի (Decart VTON Prompting Guide) */
+const TRYON_PROMPT = {
+  top:       d => `Substitute the upper body garment with ${d}.`,
+  outerwear: d => `Substitute the upper body garment with ${d}.`,
+  bottoms:   d => `Substitute the lower body garment with ${d}.`,
+  dress:     d => `Substitute the outfit with ${d}.`,
+};
+const canTryOn = (p, color) => !!(p.tryon && (color ? p.tryon.images[color] : Object.keys(p.tryon.images).length));

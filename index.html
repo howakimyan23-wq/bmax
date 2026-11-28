@@ -55,6 +55,8 @@ body.lock{overflow:hidden}
 .btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-dark)}
 .btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
 .btn.block{width:100%}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#2a2a2a}
+.btn.try{height:56px;font-size:16px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .hero-side{background:var(--paper);border-radius:28px;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:14px;border:1px solid var(--line)}
 .hero-side h2{margin:0;font-size:22px;font-weight:800}
@@ -214,7 +216,7 @@ footer p{margin:0 0 4px}
       <h2>Փորձիր նախքան գնելը</h2>
       <p>Տես, թե ինչպես կնստի հագուստը քեզ վրա՝ վիրտուալ փորձարկման միջոցով։</p>
       <ul class="perks"><li>Չափսի խորհուրդ</li><li>4 գույն</li><li>Կենդանի տեսախցիկ</li></ul>
-      <a class="btn ghost" href="camera.html">Միացնել տեսախցիկը</a>
+      <a class="btn ghost" href="camera.html">Փորձիր քեզ վրա</a>
     </aside>
   </section>
 
@@ -278,7 +280,7 @@ footer p{margin:0 0 4px}
       </div>
       <div class="pd-actions">
         <button class="btn primary block" id="addBtn" type="button">Ավելացնել զամբյուղում</button>
-        <a class="btn ghost block" id="tryBtn" href="camera.html">📷 Փորձիր քեզ վրա կամերայով</a>
+        <a class="btn dark block try" id="tryBtn" href="camera.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Փորձիր քեզ վրա</a>
       </div>
       <div class="note">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
@@ -489,6 +491,7 @@ function renderProduct(){
   $("#pdColors").innerHTML = p.colors.map(c => `<button class="sw" type="button" data-c="${c}" style="background:${C[c][1]}" aria-label="${C[c][0]}" aria-pressed="${c===color}"></button>`).join("");
   $("#pdSizes").innerHTML = p.sizes.map(s => `<button class="sz" type="button" data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join("");
   $("#tryBtn").href = `camera.html?id=${p.id}&color=${color}${size ? `&size=${encodeURIComponent(size)}` : ""}`;
+  $("#tryBtn").hidden = !canTryOn(p, color);   // կենդանի փորձարկումը միայն այն ապրանքների համար, որոնք ունեն tryon նկար
   $("#pdSizeHint").textContent = size ? `Ընտրված է՝ ${size}` : "Ընտրիր չափսը";
   $("#pdShipNote").textContent = p.price >= CONFIG.freeShippingFrom ? "Անվճար առաքում" : `Առաքում՝ ${money(CONFIG.shipping)}, ${money(CONFIG.freeShippingFrom)}-ից ավելի պատվերի դեպքում՝ անվճար`;
 }

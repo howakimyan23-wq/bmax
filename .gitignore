@@ -1,1 +1,7 @@
 garments/src-*
+node_modules/
+.env
+.env.*
+!.env.example
+.vercel/
+scripts/node_modules/
