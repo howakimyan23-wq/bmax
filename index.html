@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Հագուստի խանութ — նախատիպ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EDEBE8;font-family:'Noto Sans Armenian',system-ui,sans-serif;color:#0E0E0E}
+a{color:inherit;text-decoration:none}
+h1.top{margin:0;padding:32px 24px 8px;text-align:center;font-size:28px;font-weight:800}
+p.sub{margin:0 0 24px;text-align:center;color:#555}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:40px;padding:0 24px 64px}
+.ph{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ph figcaption{font-weight:700;font-size:15px}
+.scr{width:390px;height:844px;border-radius:40px;overflow:hidden;box-shadow:0 0 0 10px #0E0E0E,0 30px 60px rgba(0,0,0,.25);position:relative}
+@media(max-width:440px){.scr{transform:scale(.86);transform-origin:top center;margin-bottom:-118px}}
+@keyframes scan{0%{top:12%}100%{top:84%}}@keyframes blink{50%{opacity:.25}}
+.chk{background-color:#F1F1F1;background-image:linear-gradient(45deg,#E2E2E2 25%,transparent 25%,transparent 75%,#E2E2E2 75%),linear-gradient(45deg,#E2E2E2 25%,transparent 25%,transparent 75%,#E2E2E2 75%);background-size:20px 20px;background-position:0 0,10px 10px}
+.pill1{height:40px;padding:0 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;border:0;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}.pill1.on{background:#fff;color:#0E0E0E}
+.view{height:32px;padding:0 14px;border-radius:999px;border:0;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:transparent;color:#0E0E0E}.view.on{background:#0E0E0E;color:#fff}
+.sz,.sz2{height:44px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:#fff;color:#0E0E0E;border:1px solid #DADADA}.sz.on,.sz2.on{background:#0E0E0E;color:#fff;border-color:#0E0E0E}
+.sw{width:36px;height:36px;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 2px #DADADA}.sw.on{box-shadow:0 0 0 2px #0E0E0E}
+.mesh{transition:opacity .3s}#garment{transition:transform .3s}
+</style>
+</head>
+<body>
+<h1 class="top">Հագուստի խանութ · վիրտուալ փորձարկում</h1>
+<p class="sub">Հավելվածի նախատիպ. սեղմիր կոճակները, ընտրիր գույն ու չափս</p>
+<main class="row"><figure class="ph" id="s1"><figcaption>1. Վաճառող · Նկարել հագուստը</figcaption><div class="scr">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0E0E0E;color:#fff;font-family:'Noto Sans Armenian',system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden">
+
+<header style="display:flex;align-items:center;justify-content:space-between;padding:56px 20px 16px">
+<button type="button" aria-label="Փակել" style="width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<span style="font-weight:700;font-size:16px">Նոր ապրանք</span>
+<button type="button" aria-label="Լույս" style="width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></button>
+</header>
+
+<div style="margin:0 20px;flex:1;border-radius:24px;position:relative;overflow:hidden;background:#3B3631">
+<div style="position:absolute;inset:0;background:linear-gradient(160deg,#4A443D 0%,#2E2A26 100%)"></div>
+<div style="position:absolute;left:-40px;bottom:-30px;width:260px;height:160px;border-radius:30px;background:#5A534B;transform:rotate(-8deg)"></div>
+<svg viewBox="0 0 240 220" style="position:absolute;left:50%;top:50%;width:250px;margin:-118px 0 0 -125px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))" role="img" aria-label="Կապույտ սվիտեր, որը նկարվում է">
+<path d="M84 18 L60 26 L22 58 L44 98 L62 86 L62 206 L178 206 L178 86 L196 98 L218 58 L180 26 L156 18 Q120 44 84 18 Z" fill="#2E5AA8"/>
+<path d="M84 18 Q120 44 156 18 Q120 34 84 18 Z" fill="#244A8C"/>
+<path d="M62 196 H178 M62 200 H178" stroke="#244A8C" stroke-width="3"/>
+<path d="M120 40 V200" stroke="rgba(255,255,255,.07)" stroke-width="40"/>
+</svg>
+<div style="position:absolute;left:28px;right:28px;top:56px;bottom:56px">
+<span style="position:absolute;left:0;top:0;width:36px;height:36px;border-left:4px solid #fff;border-top:4px solid #fff;border-radius:10px 0 0 0"></span>
+<span style="position:absolute;right:0;top:0;width:36px;height:36px;border-right:4px solid #fff;border-top:4px solid #fff;border-radius:0 10px 0 0"></span>
+<span style="position:absolute;left:0;bottom:0;width:36px;height:36px;border-left:4px solid #fff;border-bottom:4px solid #fff;border-radius:0 0 0 10px"></span>
+<span style="position:absolute;right:0;bottom:0;width:36px;height:36px;border-right:4px solid #fff;border-bottom:4px solid #fff;border-radius:0 0 10px 0"></span>
+</div>
+<div style="position:absolute;left:28px;right:28px;height:2px;background:#FF4F1A;box-shadow:0 0 16px #FF4F1A;animation:scan 2.2s ease-in-out infinite alternate"></div>
+<div style="position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(14,14,14,.75);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap">
+<span style="width:8px;height:8px;border-radius:50%;background:#3DDC84"></span>Սվիտեր է հայտնաբերվել</div>
+</div>
+
+<div style="padding:16px 20px 0;display:flex;gap:8px;justify-content:center">
+<button type="button" class="pill1" data-i="0">Առջևից</button><button type="button" class="pill1" data-i="1">Հետևից</button><button type="button" class="pill1" data-i="2">Մոտիկից</button>
+</div>
+<p style="margin:12px 20px 0;text-align:center;font-size:14px;line-height:20px;color:#BDBDBD"><span id="tip">Դիր հագուստը հարթ մակերեսին և տեղավորիր շրջանակի մեջ</span></p>
+
+<div style="display:flex;align-items:center;justify-content:space-between;padding:20px 40px 40px">
+<button type="button" aria-label="Պատկերասրահ" style="width:52px;height:52px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:#2E5AA8"></button>
+<a href="#s2" aria-label="Նկարել" style="width:80px;height:80px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;box-sizing:border-box">
+<span style="width:62px;height:62px;border-radius:50%;background:#FF4F1A"></span></a>
+<span style="width:52px;text-align:center;font-size:13px;font-weight:700;color:#BDBDBD"><span id="cnt">1</span>/4</span>
+</div>
+</div>
+</div></figure><figure class="ph" id="s2"><figcaption>2. Վաճառող · AI մշակում</figcaption><div class="scr">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#fff;color:#0E0E0E;font-family:'Noto Sans Armenian',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+
+<header style="display:flex;align-items:center;gap:12px;padding:56px 20px 12px">
+<a href="#s1" aria-label="Հետ" style="width:44px;height:44px;border-radius:50%;background:#F1F1F1;display:flex;align-items:center;justify-content:center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1 style="margin:0;font-size:20px;font-weight:800;flex:1">AI մշակում</h1>
+<span style="font-size:12px;font-weight:800;background:#0E0E0E;color:#fff;border-radius:8px;padding:4px 8px">AI</span>
+</header>
+
+<div style="margin:0 20px;height:236px;border-radius:20px;position:relative;overflow:hidden" id="stage2" class="chk">
+<div id="before" hidden style="position:absolute;inset:0;background:linear-gradient(160deg,#4A443D,#2E2A26)"></div>
+<svg viewBox="0 0 240 220" style="position:absolute;left:50%;top:50%;width:190px;margin:-90px 0 0 -95px" role="img" aria-label="Սվիտերը առանց ֆոնի">
+<path d="M84 18 L60 26 L22 58 L44 98 L62 86 L62 206 L178 206 L178 86 L196 98 L218 58 L180 26 L156 18 Q120 44 84 18 Z" fill="#2E5AA8"/>
+<path d="M84 18 Q120 44 156 18 Q120 34 84 18 Z" fill="#244A8C"/>
+<path d="M62 196 H178 M62 200 H178" stroke="#244A8C" stroke-width="3"/>
+</svg>
+<div style="position:absolute;left:12px;bottom:12px;display:flex;background:rgba(255,255,255,.92);border-radius:999px;padding:4px">
+<button type="button" class="view" data-i="0">Առաջ</button><button type="button" class="view on" data-i="1">Հետո</button>
+</div>
+</div>
+
+<ul style="list-style:none;margin:16px 20px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<li style="display:flex;align-items:center;gap:8px;background:#F6F6F6;border-radius:12px;padding:10px 12px;min-width:0">
+<span style="width:20px;height:20px;border-radius:50%;background:#1F9D55;display:flex;align-items:center;justify-content:center;flex:none">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:11px;color:#6B6B6B;line-height:14px">Ֆոն</span><span style="font-size:14px;font-weight:700;line-height:18px">Հեռացված է</span></span>
+</li>
+<li style="display:flex;align-items:center;gap:8px;background:#F6F6F6;border-radius:12px;padding:10px 12px;min-width:0">
+<span style="width:20px;height:20px;border-radius:50%;background:#1F9D55;display:flex;align-items:center;justify-content:center;flex:none">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:11px;color:#6B6B6B;line-height:14px">Տեսակ</span><span style="font-size:14px;font-weight:700;line-height:18px">Սվիտեր</span></span>
+</li>
+<li style="display:flex;align-items:center;gap:8px;background:#F6F6F6;border-radius:12px;padding:10px 12px;min-width:0">
+<span style="width:20px;height:20px;border-radius:50%;background:#1F9D55;display:flex;align-items:center;justify-content:center;flex:none">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:11px;color:#6B6B6B;line-height:14px">Գույն</span><span style="font-size:14px;font-weight:700;line-height:18px">Կապույտ</span></span>
+</li>
+<li style="display:flex;align-items:center;gap:8px;background:#F6F6F6;border-radius:12px;padding:10px 12px;min-width:0">
+<span style="width:20px;height:20px;border-radius:50%;background:#1F9D55;display:flex;align-items:center;justify-content:center;flex:none">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:11px;color:#6B6B6B;line-height:14px">Ձև ու չափեր</span><span style="font-size:14px;font-weight:700;line-height:18px">3D մոդել պատրաստ</span></span>
+</li>
+
+</ul>
+
+<form style="margin:16px 20px 0;display:flex;flex-direction:column;gap:12px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Անվանում
+<input value="Կապույտ բրդյա սվիտեր" style="height:46px;border:1px solid #DADADA;border-radius:12px;padding:0 14px;font:inherit;font-size:15px;font-weight:500"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Գին, ֏
+<input placeholder="[Գին]" style="height:46px;border:1px solid #DADADA;border-radius:12px;padding:0 14px;font:inherit;font-size:15px"></label>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Չափսեր
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">
+<button type="button" class="sz2">S</button><button type="button" class="sz2 on">M</button><button type="button" class="sz2 on">L</button><button type="button" class="sz2">XL</button><button type="button" class="sz2">XXL</button>
+</div></div>
+</form>
+
+<div style="margin-top:auto;padding:16px 20px 32px">
+<a href="#s3" style="height:52px;border-radius:14px;background:#FF4F1A;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center">Հրապարակել</a>
+</div>
+</div>
+</div></figure><figure class="ph" id="s3"><figcaption>3. Գնորդ · Ապրանքի էջ</figcaption><div class="scr">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#fff;color:#0E0E0E;font-family:'Noto Sans Armenian',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+
+<div style="height:400px;background:#EAF0FA;position:relative;flex:none" id="stage3">
+<header style="position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:56px 20px 0">
+<button type="button" aria-label="Հետ" style="width:44px;height:44px;border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" aria-label="Հավանել" style="width:44px;height:44px;border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="2.2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+</header>
+<svg viewBox="0 0 240 220" style="position:absolute;left:50%;top:58%;width:250px;margin:-115px 0 0 -125px;filter:drop-shadow(0 18px 20px rgba(0,0,0,.18))" role="img" aria-label="Սվիտեր">
+<path d="M84 18 L60 26 L22 58 L44 98 L62 86 L62 206 L178 206 L178 86 L196 98 L218 58 L180 26 L156 18 Q120 44 84 18 Z" fill="#2E5AA8" class="gfill"/>
+<path d="M84 18 Q120 44 156 18 Q120 34 84 18 Z" fill="rgba(0,0,0,.18)"/>
+<path d="M62 196 H178 M62 200 H178" stroke="rgba(0,0,0,.18)" stroke-width="3"/>
+</svg>
+<span style="position:absolute;left:20px;bottom:16px;display:flex;align-items:center;gap:6px;background:#0E0E0E;color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5zM3 8v8l9 5 9-5V8"/></svg>3D · պտտիր մատով</span>
+</div>
+
+<div style="padding:20px 20px 0;display:flex;flex-direction:column;gap:16px;flex:1">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<div><p style="margin:0 0 2px;font-size:13px;color:#6B6B6B">[Խանութի անուն]</p>
+<h1 style="margin:0;font-size:22px;line-height:28px;font-weight:800">Բրդյա սվիտեր</h1></div>
+<span style="font-size:22px;font-weight:800;white-space:nowrap">[Գին] ֏</span>
+</div>
+
+<div style="display:flex;align-items:center;gap:12px">
+<span style="font-size:13px;font-weight:600;width:56px">Գույն</span>
+<button type="button" class="sw on" data-i="0" aria-label="Կապույտ" style="background:#2E5AA8"></button><button type="button" class="sw" data-i="1" aria-label="Նարնջագույն" style="background:#E8582A"></button><button type="button" class="sw" data-i="2" aria-label="Սև" style="background:#222222"></button><button type="button" class="sw" data-i="3" aria-label="Կանաչ" style="background:#2F6B4F"></button>
+</div>
+<div style="display:flex;align-items:center;gap:8px">
+<span style="font-size:13px;font-weight:600;width:56px;flex:none">Չափս</span>
+<button type="button" style="flex:1" class="sz" data-s="S">S</button><button type="button" style="flex:1" class="sz on" data-s="M">M</button><button type="button" style="flex:1" class="sz" data-s="L">L</button><button type="button" style="flex:1" class="sz" data-s="XL">XL</button>
+</div>
+
+<a href="#s4" style="margin-top:auto;height:56px;border-radius:16px;background:#FF4F1A;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Փորձիր քեզ վրա</a>
+<button type="button" style="height:52px;border-radius:16px;border:2px solid #0E0E0E;background:#fff;font:inherit;font-weight:700;font-size:15px;margin-bottom:32px;cursor:pointer">Ավելացնել զամբյուղ</button>
+</div>
+</div>
+</div></figure><figure class="ph" id="s4"><figcaption>4. Գնորդ · Փորձիր քեզ վրա</figcaption><div class="scr">
+<div style="width:390px;height:844px;box-sizing:border-box;background:#1B1917;color:#fff;font-family:'Noto Sans Armenian',system-ui,sans-serif;position:relative;overflow:hidden">
+
+<svg viewBox="0 0 390 600" style="position:absolute;left:0;top:0;width:390px;height:600px" role="img" aria-label="Տեսախցիկի պատկեր. մարդը սվիտերով, որը AI-ն դրել է նրա վրա">
+<defs>
+<linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B534A"/><stop offset="1" stop-color="#2A2622"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9A58A"/><stop offset="1" stop-color="#A27F66"/></linearGradient>
+<linearGradient id="pants" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3D45"/><stop offset="1" stop-color="#25272D"/></linearGradient>
+</defs>
+<rect width="390" height="600" fill="url(#room)"/>
+<rect x="250" y="70" width="110" height="170" rx="6" fill="#6E665C"/>
+<rect x="0" y="470" width="390" height="130" fill="#3A342E"/>
+<rect x="118" y="430" width="154" height="170" fill="url(#pants)"/>
+<rect x="178" y="150" width="34" height="50" rx="12" fill="url(#skin)"/>
+<circle cx="195" cy="112" r="46" fill="url(#skin)"/>
+<path d="M150 82 Q195 40 240 82 Q236 66 195 60 Q154 66 150 82 Z" fill="#2B211B"/>
+<path d="M74 356 L100 362 L98 402 Q86 410 76 400 Z M316 356 L290 362 L292 402 Q304 410 314 400 Z" fill="url(#skin)"/>
+<g id="garment">
+<path d="M152 192 Q195 214 238 192 L288 206 Q302 212 305 228 L316 360 L290 364 L280 262 L276 440 L114 440 L110 262 L100 364 L74 360 L85 228 Q88 212 102 206 Z" fill="#2E5AA8" class="gfill"/>
+<path d="M110 262 L114 440 L130 440 L128 270 Z M280 262 L276 440 L260 440 L262 270 Z" fill="rgba(0,0,0,.16)"/>
+<path d="M152 192 Q195 224 238 192 Q195 208 152 192 Z" fill="rgba(0,0,0,.25)"/>
+<path d="M116 426 H274 M116 432 H274 M76 348 L314 348" stroke="rgba(0,0,0,.2)" stroke-width="3"/>
+<path d="M150 230 Q195 250 240 230" stroke="rgba(255,255,255,.12)" stroke-width="18" fill="none"/>
+</g>
+<g stroke="#FF4F1A" stroke-width="1.5" class="mesh" opacity="0.85" fill="none">
+<path d="M102 206 L288 206 M102 206 L90 300 L80 356 M288 206 L300 300 L310 356 M102 206 L118 440 L272 440 L288 206 M195 160 L195 440"/>
+</g>
+<g fill="#FF4F1A" class="mesh" opacity="0.85">
+<circle cx="102" cy="206" r="5"/><circle cx="288" cy="206" r="5"/><circle cx="90" cy="300" r="5"/><circle cx="300" cy="300" r="5"/>
+<circle cx="80" cy="356" r="5"/><circle cx="310" cy="356" r="5"/><circle cx="118" cy="440" r="5"/><circle cx="272" cy="440" r="5"/><circle cx="195" cy="160" r="5"/>
+</g>
+</svg>
+
+<header style="position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:56px 20px 0">
+<a href="#s3" aria-label="Հետ" style="width:44px;height:44px;border-radius:50%;background:rgba(14,14,14,.55);display:flex;align-items:center;justify-content:center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<span style="display:flex;align-items:center;gap:8px;background:rgba(14,14,14,.55);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700">
+<span style="width:8px;height:8px;border-radius:50%;background:#FF4F1A;animation:blink 1.2s infinite"></span>Կենդանի փորձարկում</span>
+<button type="button" id="meshBtn" aria-label="Ցույց տալ մարմնի կետերը" style="width:44px;height:44px;border-radius:50%;border:0;background:rgba(14,14,14,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><path d="M12 7v10M7 12h10"/></svg></button>
+</header>
+
+<div style="position:absolute;left:20px;top:476px;display:flex;align-items:center;gap:10px;background:#fff;color:#0E0E0E;border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.3)">
+<span style="width:10px;height:10px;border-radius:50%;background:#1F9D55" id="fitDot"></span>
+<span style="font-size:13px;line-height:18px"><b>Չափս <span class="szl">M</span></b> · <span id="fitT">Կատարյալ է քեզ համար</span></span>
+</div>
+
+<section style="position:absolute;left:0;right:0;bottom:0;height:290px;box-sizing:border-box;background:#fff;color:#0E0E0E;border-radius:28px 28px 0 0;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><h2 style="margin:0;font-size:18px;font-weight:800">Բրդյա սվիտեր</h2><p style="margin:0;font-size:13px;color:#6B6B6B">Տես, թե ինչպես է նստում քեզ վրա</p></div>
+<span style="font-size:18px;font-weight:800">[Գին] ֏</span>
+</div>
+<div style="display:flex;align-items:center;gap:12px">
+<button type="button" class="sw on" data-i="0" aria-label="Կապույտ" style="background:#2E5AA8"></button><button type="button" class="sw" data-i="1" aria-label="Նարնջագույն" style="background:#E8582A"></button><button type="button" class="sw" data-i="2" aria-label="Սև" style="background:#222222"></button><button type="button" class="sw" data-i="3" aria-label="Կանաչ" style="background:#2F6B4F"></button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+<button type="button" class="sz" data-s="S">S</button><button type="button" class="sz on" data-s="M">M</button><button type="button" class="sz" data-s="L">L</button><button type="button" class="sz" data-s="XL">XL</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 64px;gap:10px;margin-top:auto;margin-bottom:12px">
+<button type="button" style="height:56px;border-radius:16px;border:0;background:#FF4F1A;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer">Ավելացնել զամբյուղ</button>
+<button type="button" aria-label="Լուսանկարել" style="height:56px;border-radius:16px;border:2px solid #0E0E0E;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="2.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+</div>
+</section>
+</div>
+</div></figure></main>
+<script>
+{
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const tips=['Դիր հագուստը հարթ մակերեսին և տեղավորիր շրջանակի մեջ','Շուռ տուր և նկարիր հետևի կողմը','Նկարիր գործվածքը մոտիկից, որ գնորդը տեսնի որակը'];
+const p1=$$('.pill1');p1[0].classList.add('on');
+p1.forEach(b=>b.onclick=()=>{p1.forEach(x=>x.classList.remove('on'));b.classList.add('on');const i=+b.dataset.i;document.getElementById('tip').textContent=tips[i];document.getElementById('cnt').textContent=i+1;});
+$$('.view').forEach(b=>b.onclick=()=>{$$('.view').forEach(x=>x.classList.remove('on'));b.classList.add('on');const before=b.dataset.i==='0';document.getElementById('before').hidden=!before;document.getElementById('stage2').classList.toggle('chk',!before);});
+$$('.sz2').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+const C=[['#2E5AA8','#EAF0FA'],['#E8582A','#FBEDE6'],['#222222','#EFEFEF'],['#2F6B4F','#E8F1EC']];
+const FIT={S:[.93,'Նեղ կլինի ուսերում','#E0A100'],M:[1,'Կատարյալ է քեզ համար','#1F9D55'],L:[1.05,'Մի փոքր ազատ','#1F9D55'],XL:[1.1,'Ազատ, oversize ոճ','#E0A100']};
+function color(i){$$('.gfill').forEach(g=>g.setAttribute('fill',C[i][0]));document.getElementById('stage3').style.background=C[i][1];$$('.sw').forEach(s=>s.classList.toggle('on',+s.dataset.i===i));}
+function size(s){const f=FIT[s];$$('.sz').forEach(b=>b.classList.toggle('on',b.dataset.s===s));$$('.szl').forEach(e=>e.textContent=s);
+document.getElementById('fitT').textContent=f[1];document.getElementById('fitDot').style.background=f[2];
+document.getElementById('garment').setAttribute('transform','translate('+(195-195*f[0])+' '+(300-300*f[0])+') scale('+f[0]+')');}
+$$('.sw').forEach(s=>s.onclick=()=>color(+s.dataset.i));
+$$('.sz').forEach(b=>b.onclick=()=>size(b.dataset.s));
+let mesh=true;document.getElementById('meshBtn').onclick=()=>{mesh=!mesh;$$('.mesh').forEach(m=>m.setAttribute('opacity',mesh?.85:0));};
+$$('a[href^="#s"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start',inline:'center'});});
+}
+</script>
+</body>
+</html>
