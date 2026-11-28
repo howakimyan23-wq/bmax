@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Հագուստի խանութ — նախատիպ</title>
+<title>BMAX — հագուստի խանութ</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#EDEBE8;font-family:'Noto Sans Armenian',system-ui,sans-serif;color:#0E0E0E}
@@ -14,14 +14,14 @@ p.sub{margin:0 0 24px;text-align:center;color:#555}
 .ph{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
 .ph figcaption{font-weight:700;font-size:15px}
 .scr{width:390px;height:844px;border-radius:40px;overflow:hidden;box-shadow:0 0 0 10px #0E0E0E,0 30px 60px rgba(0,0,0,.25);position:relative}
-@media(max-width:440px){.scr{transform:scale(.86);transform-origin:top center;margin-bottom:-118px}}
+@media(max-width:440px){.row{padding:0 0 64px}.scr{transform:scale(.86);transform-origin:top center;margin:0 -27px -118px}}
 @keyframes scan{0%{top:12%}100%{top:84%}}@keyframes blink{50%{opacity:.25}}
 .chk{background-color:#F1F1F1;background-image:linear-gradient(45deg,#E2E2E2 25%,transparent 25%,transparent 75%,#E2E2E2 75%),linear-gradient(45deg,#E2E2E2 25%,transparent 25%,transparent 75%,#E2E2E2 75%);background-size:20px 20px;background-position:0 0,10px 10px}
 .pill1{height:40px;padding:0 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;border:0;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}.pill1.on{background:#fff;color:#0E0E0E}
 .view{height:32px;padding:0 14px;border-radius:999px;border:0;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:transparent;color:#0E0E0E}.view.on{background:#0E0E0E;color:#fff}
 .sz,.sz2{height:44px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:#fff;color:#0E0E0E;border:1px solid #DADADA}.sz.on,.sz2.on{background:#0E0E0E;color:#fff;border-color:#0E0E0E}
 .sw{width:36px;height:36px;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 2px #DADADA}.sw.on{box-shadow:0 0 0 2px #0E0E0E}
-.mesh{transition:opacity .3s}#garment{transition:transform .3s}
+.mesh{transition:opacity .3s}#garment{transition:transform .3s;transform-box:view-box;transform-origin:195px 300px}
 </style>
 </head>
 <body>
@@ -67,7 +67,7 @@ p.sub{margin:0 0 24px;text-align:center;color:#555}
 <button type="button" aria-label="Պատկերասրահ" style="width:52px;height:52px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:#2E5AA8"></button>
 <a href="#s2" aria-label="Նկարել" style="width:80px;height:80px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;box-sizing:border-box">
 <span style="width:62px;height:62px;border-radius:50%;background:#FF4F1A"></span></a>
-<span style="width:52px;text-align:center;font-size:13px;font-weight:700;color:#BDBDBD"><span id="cnt">1</span>/4</span>
+<span style="width:52px;text-align:center;font-size:13px;font-weight:700;color:#BDBDBD"><span id="cnt">1</span>/3</span>
 </div>
 </div>
 </div></figure><figure class="ph" id="s2"><figcaption>2. Վաճառող · AI մշակում</figcaption><div class="scr">
@@ -152,7 +152,7 @@ p.sub{margin:0 0 24px;text-align:center;color:#555}
 
 <div style="padding:20px 20px 0;display:flex;flex-direction:column;gap:16px;flex:1">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-<div><p style="margin:0 0 2px;font-size:13px;color:#6B6B6B">[Խանութի անուն]</p>
+<div><p style="margin:0 0 2px;font-size:13px;color:#6B6B6B">BMAX</p>
 <h1 style="margin:0;font-size:22px;line-height:28px;font-weight:800">Բրդյա սվիտեր</h1></div>
 <span style="font-size:22px;font-weight:800;white-space:nowrap">[Գին] ֏</span>
 </div>
@@ -244,16 +244,18 @@ const tips=['Դիր հագուստը հարթ մակերեսին և տեղավո
 const p1=$$('.pill1');p1[0].classList.add('on');
 p1.forEach(b=>b.onclick=()=>{p1.forEach(x=>x.classList.remove('on'));b.classList.add('on');const i=+b.dataset.i;document.getElementById('tip').textContent=tips[i];document.getElementById('cnt').textContent=i+1;});
 $$('.view').forEach(b=>b.onclick=()=>{$$('.view').forEach(x=>x.classList.remove('on'));b.classList.add('on');const before=b.dataset.i==='0';document.getElementById('before').hidden=!before;document.getElementById('stage2').classList.toggle('chk',!before);});
-$$('.sz2').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+$$('.sz2').forEach(b=>{b.setAttribute('aria-pressed',b.classList.contains('on'));b.onclick=()=>b.setAttribute('aria-pressed',b.classList.toggle('on'));});
 const C=[['#2E5AA8','#EAF0FA'],['#E8582A','#FBEDE6'],['#222222','#EFEFEF'],['#2F6B4F','#E8F1EC']];
 const FIT={S:[.93,'Նեղ կլինի ուսերում','#E0A100'],M:[1,'Կատարյալ է քեզ համար','#1F9D55'],L:[1.05,'Մի փոքր ազատ','#1F9D55'],XL:[1.1,'Ազատ, oversize ոճ','#E0A100']};
-function color(i){$$('.gfill').forEach(g=>g.setAttribute('fill',C[i][0]));document.getElementById('stage3').style.background=C[i][1];$$('.sw').forEach(s=>s.classList.toggle('on',+s.dataset.i===i));}
-function size(s){const f=FIT[s];$$('.sz').forEach(b=>b.classList.toggle('on',b.dataset.s===s));$$('.szl').forEach(e=>e.textContent=s);
+function color(i){$$('.gfill').forEach(g=>g.setAttribute('fill',C[i][0]));document.getElementById('stage3').style.background=C[i][1];$$('.sw').forEach(s=>{const on=+s.dataset.i===i;s.classList.toggle('on',on);s.setAttribute('aria-pressed',on);});}
+function size(s){const f=FIT[s];$$('.sz').forEach(b=>{const on=b.dataset.s===s;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});$$('.szl').forEach(e=>e.textContent=s);
 document.getElementById('fitT').textContent=f[1];document.getElementById('fitDot').style.background=f[2];
-document.getElementById('garment').setAttribute('transform','translate('+(195-195*f[0])+' '+(300-300*f[0])+') scale('+f[0]+')');}
+document.getElementById('garment').style.transform='scale('+f[0]+')';}
 $$('.sw').forEach(s=>s.onclick=()=>color(+s.dataset.i));
 $$('.sz').forEach(b=>b.onclick=()=>size(b.dataset.s));
-let mesh=true;document.getElementById('meshBtn').onclick=()=>{mesh=!mesh;$$('.mesh').forEach(m=>m.setAttribute('opacity',mesh?.85:0));};
+color(0);size('M');
+let mesh=true;const meshBtn=document.getElementById('meshBtn');meshBtn.setAttribute('aria-pressed','true');
+meshBtn.onclick=()=>{mesh=!mesh;meshBtn.setAttribute('aria-pressed',String(mesh));$$('.mesh').forEach(m=>m.style.opacity=mesh?.85:0);};
 $$('a[href^="#s"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start',inline:'center'});});
 }
 </script>
